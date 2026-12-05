@@ -10,8 +10,6 @@ static var instance: Player
 @export var JUMP_VELOCITY: float = -400.0
 @export var attack_duration: float = 0.2
 @export var attack_cooldown: float = 0.35
-@export var knockback_duration: float = 0.25
-@export var knockback_friction: float = 600.0
 @export var hit_flash_interval: float = 0.12
 @export_range(0.0, 1.0) var hit_flash_alpha: float = 0.35
 
@@ -19,6 +17,7 @@ static var instance: Player
 @export var coin_wallet: CoinWallet
 @export var health_component: HealthComponent
 @export var hurtbox: Hurtbox
+@export var knockback_component: KnockbackComponent
 @export var attack_hitbox: Hitbox
 
 enum State {
@@ -37,7 +36,6 @@ var can_move: bool = true
 
 var _attack_timer: float = 0.0
 var _attack_cooldown_timer: float = 0.0
-var _knockback_timer: float = 0.0
 var _hit_tween: Tween
 
 func _enter_tree() -> void:
@@ -64,7 +62,7 @@ static func set_movement_enabled(enabled: bool) -> void:
 
 func _physics_process(delta: float) -> void:
 	apply_gravity(delta)
-	update_timers(delta)
+	update_attack_timers(delta)
 	
 	var direction: float = 0.0
 	if can_move and not is_hurt():
@@ -84,7 +82,30 @@ func apply_gravity(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
-func update_timers(delta: float) -> void:
+func handle_jump() -> void:
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+func handle_movement(direction: float, delta: float) -> void:
+	if is_hurt():
+		knockback_component.apply_friction(delta)
+	else:
+		velocity.x = direction * SPEED
+
+func handle_flip(direction: float) -> void:
+	if is_attacking():
+		return
+	
+	if direction > 0.0:
+		animated_sprite.flip_h = false
+		flip_attack_hitbox(false)
+	elif direction < 0.0:
+		animated_sprite.flip_h = true
+		flip_attack_hitbox(true)
+
+# --- Блок атаки ближнего боя (при добавлении оружия заменяется этот блок) ---
+
+func update_attack_timers(delta: float) -> void:
 	if _attack_cooldown_timer > 0.0:
 		_attack_cooldown_timer = maxf(0.0, _attack_cooldown_timer - delta)
 	
@@ -92,13 +113,6 @@ func update_timers(delta: float) -> void:
 		_attack_timer = maxf(0.0, _attack_timer - delta)
 		if _attack_timer == 0.0:
 			stop_attack()
-	
-	if _knockback_timer > 0.0:
-		_knockback_timer = maxf(0.0, _knockback_timer - delta)
-
-func handle_jump() -> void:
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
 
 func handle_attack() -> void:
 	if Input.is_action_just_pressed("attack") and _attack_cooldown_timer <= 0.0 and not is_attacking():
@@ -113,28 +127,19 @@ func stop_attack() -> void:
 	_attack_timer = 0.0
 	attack_hitbox.set_active(false)
 
+func flip_attack_hitbox(look_left: bool) -> void:
+	if look_left:
+		attack_hitbox.scale.x = -absf(attack_hitbox.scale.x)
+	else:
+		attack_hitbox.scale.x = absf(attack_hitbox.scale.x)
+
 func is_attacking() -> bool:
 	return _attack_timer > 0.0
 
+# --- Получение урона, мигание и состояния ---
+
 func is_hurt() -> bool:
-	return _knockback_timer > 0.0
-
-func handle_movement(direction: float, delta: float) -> void:
-	if is_hurt():
-		velocity.x = move_toward(velocity.x, 0.0, knockback_friction * delta)
-	else:
-		velocity.x = direction * SPEED
-
-func handle_flip(direction: float) -> void:
-	if is_attacking():
-		return
-	
-	if direction > 0.0:
-		animated_sprite.flip_h = false
-		attack_hitbox.scale.x = absf(attack_hitbox.scale.x)
-	elif direction < 0.0:
-		animated_sprite.flip_h = true
-		attack_hitbox.scale.x = -absf(attack_hitbox.scale.x)
+	return knockback_component != null and knockback_component.is_active
 
 func update_state(direction: float) -> void:
 	if is_hurt():
@@ -167,15 +172,12 @@ func play_animation() -> void:
 		State.HURT:
 			animated_sprite.play("hit")
 
-func _on_hurtbox_hit_received(knockback: Vector2) -> void:
+func _on_hurtbox_hit_received(_knockback: Vector2) -> void:
 	stop_attack()
-	if knockback != Vector2.ZERO:
-		velocity = knockback
-	_knockback_timer = knockback_duration
 	play_hit_flash()
 
 func play_hit_flash() -> void:
-	if _hit_tween and _hit_tween.is_running():
+	if _hit_tween != null and _hit_tween.is_running():
 		_hit_tween.kill()
 	
 	animated_sprite.modulate.a = FULL_ALPHA
@@ -184,7 +186,9 @@ func play_hit_flash() -> void:
 	
 	var flash_count: int = maxi(1, int(health_component.invincibility_duration / hit_flash_interval))
 	var half_step: float = hit_flash_interval * HALF_INTERVAL_FACTOR
-	_hit_tween = create_tween().set_loops(flash_count)
+	
+	_hit_tween = create_tween()
+	_hit_tween.set_loops(flash_count)
 	_hit_tween.tween_property(animated_sprite, "modulate:a", hit_flash_alpha, half_step)
 	_hit_tween.tween_property(animated_sprite, "modulate:a", FULL_ALPHA, half_step)
 

@@ -30,5 +30,7 @@ func set_active(active: bool) -> void:
 		collision_shape.set_deferred("disabled", not active)
 
 func get_knockback_vector(target_position: Vector2) -> Vector2:
-	var direction_x: float = LEFT_DIRECTION if target_position.x < global_position.x else RIGHT_DIRECTION
+	var direction_x: float = RIGHT_DIRECTION
+	if target_position.x < global_position.x:
+		direction_x = LEFT_DIRECTION
 	return Vector2(direction_x * knockback_force, -knockback_up_force)

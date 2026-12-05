@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://c7pmansls0003" path="res://assets/animations/pink_man/slash.png" id="10_slash"]
 [ext_resource type="Script" uid="uid://c7hurtbox0001" path="res://scripts/hurtbox.gd" id="11_hurtbox"]
 [ext_resource type="Script" uid="uid://c7hitbox00001" path="res://scripts/hitbox.gd" id="12_hitbox"]
+[ext_resource type="Script" uid="uid://c7knockbck001" path="res://scripts/knockback_component.gd" id="13_knockback"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
 atlas = ExtResource("3_fjrip")
@@ -228,13 +229,14 @@ size = Vector2(12, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
 size = Vector2(20, 22)
 
-[node name="Player" type="CharacterBody2D" unique_id=1713449004 node_paths=PackedStringArray("animated_sprite", "coin_wallet", "health_component", "hurtbox", "attack_hitbox")]
+[node name="Player" type="CharacterBody2D" unique_id=1713449004 node_paths=PackedStringArray("animated_sprite", "coin_wallet", "health_component", "hurtbox", "knockback_component", "attack_hitbox")]
 collision_layer = 2
 script = ExtResource("1_qlg0r")
 animated_sprite = NodePath("AnimatedSprite")
 coin_wallet = NodePath("CoinWallet")
 health_component = NodePath("HealthComponent")
 hurtbox = NodePath("Hurtbox")
+knockback_component = NodePath("KnockbackComponent")
 attack_hitbox = NodePath("AttackHitbox")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1516518533]
@@ -280,3 +282,8 @@ texture = ExtResource("10_slash")
 position = Vector2(18, 2)
 shape = SubResource("RectangleShape2D_attack")
 debug_color = Color(0.95, 0.2, 0.25, 0.42)
+
+[node name="KnockbackComponent" type="Node" parent="." node_paths=PackedStringArray("body", "hurtbox")]
+script = ExtResource("13_knockback")
+body = NodePath("..")
+hurtbox = NodePath("../Hurtbox")
