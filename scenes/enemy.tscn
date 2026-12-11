@@ -1,0 +1,275 @@
+[gd_scene format=3 uid="uid://c8enemyscn001"]
+
+[ext_resource type="Script" uid="uid://c8enemyscr001" path="res://scripts/enemy.gd" id="1_enemy_script"]
+[ext_resource type="Texture2D" uid="uid://c8enmidle0001" path="res://assets/animations/enemy/idle.png" id="2_idle"]
+[ext_resource type="Texture2D" uid="uid://c8enmrun00002" path="res://assets/animations/enemy/run.png" id="3_run"]
+[ext_resource type="Texture2D" uid="uid://c8enmwnd00003" path="res://assets/animations/enemy/windup.png" id="4_windup"]
+[ext_resource type="Texture2D" uid="uid://c8enmatk00004" path="res://assets/animations/enemy/attack.png" id="5_attack"]
+[ext_resource type="Texture2D" uid="uid://c8enmsls00005" path="res://assets/animations/enemy/slash.png" id="6_slash"]
+[ext_resource type="Texture2D" uid="uid://c8enmhit00006" path="res://assets/animations/enemy/hit.png" id="7_hit"]
+[ext_resource type="Texture2D" uid="uid://c8enmdth00007" path="res://assets/animations/enemy/death.png" id="8_death"]
+[ext_resource type="Script" uid="uid://chc0142th8496" path="res://scripts/health_component.gd" id="9_health"]
+[ext_resource type="Script" uid="uid://c7hurtbox0001" path="res://scripts/hurtbox.gd" id="10_hurtbox"]
+[ext_resource type="Script" uid="uid://c7hitbox00001" path="res://scripts/hitbox.gd" id="11_hitbox"]
+[ext_resource type="Script" uid="uid://c7knockbck001" path="res://scripts/knockback_component.gd" id="12_knockback"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_under.png" id="13_bar_under"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_over.png" id="14_bar_over"]
+[ext_resource type="Texture2D" path="res://assets/ui/bar_progress.png" id="15_bar_prog"]
+[ext_resource type="Script" path="res://scripts/health_bar.gd" id="16_health_bar"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("2_idle")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
+atlas = ExtResource("2_idle")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
+atlas = ExtResource("2_idle")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run_0"]
+atlas = ExtResource("3_run")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run_1"]
+atlas = ExtResource("3_run")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run_2"]
+atlas = ExtResource("3_run")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run_3"]
+atlas = ExtResource("3_run")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run_4"]
+atlas = ExtResource("3_run")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_run_5"]
+atlas = ExtResource("3_run")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death_0"]
+atlas = ExtResource("8_death")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death_1"]
+atlas = ExtResource("8_death")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death_2"]
+atlas = ExtResource("8_death")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death_3"]
+atlas = ExtResource("8_death")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_death_4"]
+atlas = ExtResource("8_death")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_enemy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_attack")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_death_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_death_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_death_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_death_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_death_4")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_hit")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_run_5")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_windup")
+}],
+"loop": 1,
+"name": &"windup",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(16, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
+size = Vector2(20, 20)
+
+[node name="Enemy" type="CharacterBody2D" node_paths=PackedStringArray("animated_sprite", "sensors", "wall_ray", "floor_ray", "vision_ray", "attack_ray", "health_component", "hurtbox", "attack_hitbox", "knockback_component", "health_bar")]
+collision_layer = 8
+collision_mask = 1
+script = ExtResource("1_enemy_script")
+animated_sprite = NodePath("AnimatedSprite")
+sensors = NodePath("Sensors")
+wall_ray = NodePath("Sensors/WallRay")
+floor_ray = NodePath("Sensors/FloorRay")
+vision_ray = NodePath("Sensors/VisionRay")
+attack_ray = NodePath("Sensors/AttackRay")
+health_component = NodePath("HealthComponent")
+hurtbox = NodePath("Hurtbox")
+attack_hitbox = NodePath("AttackHitbox")
+knockback_component = NodePath("KnockbackComponent")
+health_bar = NodePath("HealthBar")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_enemy")
+animation = &"idle"
+
+[node name="CollisionShape" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Sensors" type="Node2D" parent="."]
+
+[node name="WallRay" type="RayCast2D" parent="Sensors"]
+position = Vector2(0, 4)
+target_position = Vector2(12, 0)
+
+[node name="FloorRay" type="RayCast2D" parent="Sensors"]
+position = Vector2(10, 4)
+target_position = Vector2(0, 18)
+
+[node name="VisionRay" type="RayCast2D" parent="Sensors"]
+position = Vector2(0, 4)
+target_position = Vector2(110, 0)
+collision_mask = 3
+
+[node name="AttackRay" type="RayCast2D" parent="Sensors"]
+position = Vector2(0, 4)
+target_position = Vector2(16, 0)
+collision_mask = 2
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("9_health")
+max_health = 3
+invincibility_duration = 0.25
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health_component")]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("10_hurtbox")
+health_component = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_hurtbox")
+debug_color = Color(0.2, 0.8, 0.3, 0.42)
+
+[node name="AttackHitbox" type="Area2D" parent="." node_paths=PackedStringArray("collision_shape")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("11_hitbox")
+knockback_force = 230.0
+knockback_up_force = 175.0
+active_by_default = false
+collision_shape = NodePath("CollisionShape2D")
+
+[node name="SlashSprite" type="Sprite2D" parent="AttackHitbox"]
+position = Vector2(16, 2)
+texture = ExtResource("6_slash")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+position = Vector2(16, 2)
+shape = SubResource("RectangleShape2D_attack")
+debug_color = Color(0.95, 0.2, 0.25, 0.42)
+
+[node name="KnockbackComponent" type="Node" parent="." node_paths=PackedStringArray("body", "hurtbox")]
+script = ExtResource("12_knockback")
+body = NodePath("..")
+hurtbox = NodePath("../Hurtbox")
+knockback_friction = 650.0
+
+[node name="HealthBar" type="TextureProgressBar" parent="." node_paths=PackedStringArray("health_component")]
+offset_left = -16.0
+offset_top = -20.0
+offset_right = 80.0
+offset_bottom = -4.0
+scale = Vector2(0.333, 0.333)
+mouse_filter = 2
+step = 0.01
+value = 100.0
+texture_under = ExtResource("13_bar_under")
+texture_over = ExtResource("14_bar_over")
+texture_progress = ExtResource("15_bar_prog")
+texture_progress_offset = Vector2(3, 3)
+script = ExtResource("16_health_bar")
+health_component = NodePath("../HealthComponent")

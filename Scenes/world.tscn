@@ -1,19 +1,20 @@
 [gd_scene format=4 uid="uid://davk0wjhhvfgx"]
 
 [ext_resource type="Texture2D" uid="uid://3aak82msx72u" path="res://assets/tilesets/terrain (16x16).png" id="1_go701"]
-[ext_resource type="PackedScene" uid="uid://8p1yvuc4go0h" path="res://Scenes/player.tscn" id="2_go701"]
+[ext_resource type="PackedScene" uid="uid://8p1yvuc4go0h" path="res://scenes/player.tscn" id="2_go701"]
 [ext_resource type="Texture2D" uid="uid://dhuuchwv2lxwv" path="res://assets/backgrounds/parallax_backgrounds/mountains/mountains_far.png" id="2_i7141"]
 [ext_resource type="Texture2D" uid="uid://gecifhq7eu5f" path="res://assets/backgrounds/parallax_backgrounds/mountains/mountains_near.png" id="3_4mrxx"]
-[ext_resource type="PackedScene" uid="uid://yfsd1w4reptb" path="res://Scenes/coin.tscn" id="3_5a7ea"]
+[ext_resource type="PackedScene" uid="uid://yfsd1w4reptb" path="res://scenes/coin.tscn" id="3_5a7ea"]
 [ext_resource type="Texture2D" uid="uid://w2fooh74bp7k" path="res://assets/backgrounds/parallax_backgrounds/mountains/sky.png" id="4_sky"]
 [ext_resource type="Texture2D" uid="uid://dac0nt88ueew6" path="res://assets/backgrounds/parallax_backgrounds/mountains/clouds.png" id="5_clouds"]
-[ext_resource type="Script" uid="uid://dqxfwhmjfwxbe" path="res://Scripts/game_camera.gd" id="7_4mrxx"]
-[ext_resource type="Script" uid="uid://dn54aforc37wk" path="res://Scripts/intro_camera.gd" id="9_7r4gi"]
-[ext_resource type="Script" uid="uid://de6s2s3q08qx2" path="res://Scripts/camera_room.gd" id="10_w7kh3"]
-[ext_resource type="Script" uid="uid://4xkw0h0mubj" path="res://Scripts/camera_frame.gd" id="11_frame"]
+[ext_resource type="Script" uid="uid://dqxfwhmjfwxbe" path="res://scripts/game_camera.gd" id="7_4mrxx"]
+[ext_resource type="Script" uid="uid://dn54aforc37wk" path="res://scripts/intro_camera.gd" id="9_7r4gi"]
+[ext_resource type="Script" uid="uid://de6s2s3q08qx2" path="res://scripts/camera_room.gd" id="10_w7kh3"]
+[ext_resource type="Script" uid="uid://4xkw0h0mubj" path="res://scripts/camera_frame.gd" id="11_frame"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="12_hud"]
 [ext_resource type="PackedScene" path="res://scenes/damage_zone.tscn" id="13_damage_zone"]
 [ext_resource type="PackedScene" uid="uid://c7dmyscene001" path="res://scenes/training_dummy.tscn" id="14_training_dummy"]
+[ext_resource type="PackedScene" uid="uid://c8enemyscn001" path="res://scenes/enemy.tscn" id="15_enemy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5a7ea"]
 texture = ExtResource("1_go701")
@@ -128,6 +129,7 @@ sources/1 = SubResource("TileSetAtlasSource_5a7ea")
 scenes/1/scene = ExtResource("3_5a7ea")
 scenes/2/scene = ExtResource("13_damage_zone")
 scenes/3/scene = ExtResource("14_training_dummy")
+scenes/4/scene = ExtResource("15_enemy")
 
 [sub_resource type="TileSet" id="TileSet_objects"]
 sources/0 = SubResource("TileSetScenesCollectionSource_objects")
@@ -213,9 +215,6 @@ position = Vector2(509, 225)
 scale = Vector2(2, 2)
 JUMP_VELOCITY = -450.0
 
-[node name="HealthComponent" parent="Player" index="2"]
-max_health = 5
-
 [node name="Camera" type="Camera2D" parent="Player" unique_id=438829338 node_paths=PackedStringArray("follow_target", "start_target")]
 scale = Vector2(0.5, 0.5)
 process_callback = 0
@@ -253,20 +252,65 @@ health_component = NodePath("../../../../../Player/HealthComponent")
 [node name="CoinLabel" parent="HUD/MarginContainer/TopBar/CoinBox" index="1" node_paths=PackedStringArray("coin_wallet")]
 coin_wallet = NodePath("../../../../../Player/CoinWallet")
 
-[node name="Dummies" type="Node2D" parent="."]
+[node name="Dummies" type="Node2D" parent="." unique_id=81250742]
 
-[node name="TrainingDummy" parent="Dummies" instance=ExtResource("14_training_dummy")]
+[node name="TrainingDummy" parent="Dummies" unique_id=1583760784 instance=ExtResource("14_training_dummy")]
 position = Vector2(420, 250)
 scale = Vector2(2, 2)
 
-[node name="TrainingDummy2" parent="Dummies" instance=ExtResource("14_training_dummy")]
+[node name="TrainingDummy2" parent="Dummies" unique_id=1821406532 instance=ExtResource("14_training_dummy")]
 position = Vector2(624, 250)
 scale = Vector2(2, 2)
 
-[node name="TrainingDummy3" parent="Dummies" instance=ExtResource("14_training_dummy")]
+[node name="TrainingDummy3" parent="Dummies" unique_id=967221996 instance=ExtResource("14_training_dummy")]
 position = Vector2(1776, 250)
 scale = Vector2(2, 2)
 
+[node name="Enemies" type="Node2D" parent="." unique_id=760067676]
+
+[node name="Enemy3" parent="Enemies" unique_id=2048045875 instance=ExtResource("15_enemy")]
+position = Vector2(1150, 256)
+scale = Vector2(2, 2)
+start_facing_left = true
+
+[node name="Enemy4" parent="Enemies" unique_id=404459701 instance=ExtResource("15_enemy")]
+position = Vector2(2120, 256)
+scale = Vector2(2, 2)
+start_facing_left = true
+
+[node name="EnemyPlatform" parent="Enemies" unique_id=1728749249 instance=ExtResource("15_enemy")]
+position = Vector2(336, 192)
+scale = Vector2(2, 2)
+
+[node name="EnemyField" parent="Enemies" unique_id=767499529 instance=ExtResource("15_enemy")]
+position = Vector2(1150, 256)
+scale = Vector2(2, 2)
+start_facing_left = true
+
+[node name="EnemyArena" parent="Enemies" unique_id=2071398657 instance=ExtResource("15_enemy")]
+position = Vector2(2120, 256)
+scale = Vector2(2, 2)
+start_facing_left = true
+
+[node name="Enemies2" type="Node2D" parent="." unique_id=1326732035]
+
+[connection signal="body_entered" from="TileMapLayers/Objects/Coin" to="TileMapLayers/Objects/Coin" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@23992" to="TileMapLayers/Objects/@Area2D@23992" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@23993" to="TileMapLayers/Objects/@Area2D@23993" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@23994" to="TileMapLayers/Objects/@Area2D@23994" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@23995" to="TileMapLayers/Objects/@Area2D@23995" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@23996" to="TileMapLayers/Objects/@Area2D@23996" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@23997" to="TileMapLayers/Objects/@Area2D@23997" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@23999" to="TileMapLayers/Objects/@Area2D@23999" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24000" to="TileMapLayers/Objects/@Area2D@24000" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24002" to="TileMapLayers/Objects/@Area2D@24002" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24004" to="TileMapLayers/Objects/@Area2D@24004" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24005" to="TileMapLayers/Objects/@Area2D@24005" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24007" to="TileMapLayers/Objects/@Area2D@24007" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24008" to="TileMapLayers/Objects/@Area2D@24008" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24009" to="TileMapLayers/Objects/@Area2D@24009" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24011" to="TileMapLayers/Objects/@Area2D@24011" method="_on_body_entered"]
+[connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24012" to="TileMapLayers/Objects/@Area2D@24012" method="_on_body_entered"]
 [connection signal="body_entered" from="CameraRoom" to="CameraRoom" method="_on_body_entered"]
 [connection signal="body_exited" from="CameraRoom" to="CameraRoom" method="_on_body_exited"]
 
