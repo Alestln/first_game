@@ -171,7 +171,7 @@ size = Vector2(14, 24)
 size = Vector2(16, 24)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
-size = Vector2(20, 20)
+size = Vector2(26, 20)
 
 [node name="Enemy" type="CharacterBody2D" node_paths=PackedStringArray("animated_sprite", "sensors", "wall_ray", "floor_ray", "vision_ray", "attack_ray", "health_component", "hurtbox", "attack_hitbox", "knockback_component", "health_bar")]
 collision_layer = 8
@@ -211,11 +211,13 @@ target_position = Vector2(0, 18)
 position = Vector2(0, 4)
 target_position = Vector2(110, 0)
 collision_mask = 3
+hit_from_inside = true
 
 [node name="AttackRay" type="RayCast2D" parent="Sensors"]
 position = Vector2(0, 4)
 target_position = Vector2(16, 0)
 collision_mask = 2
+hit_from_inside = true
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("9_health")
@@ -248,7 +250,7 @@ position = Vector2(16, 2)
 texture = ExtResource("6_slash")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
-position = Vector2(16, 2)
+position = Vector2(13, 2)
 shape = SubResource("RectangleShape2D_attack")
 debug_color = Color(0.95, 0.2, 0.25, 0.42)
 

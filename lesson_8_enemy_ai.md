@@ -181,6 +181,7 @@ func _apply_facing_visuals() -> void:
 1. В сцене `scenes/enemy.tscn` внутрь `Sensors` добавляем третий луч — **`VisionRay` (`RayCast2D`)**:
    - `Position = Vector2(0, 4)` (уровень глаз/груди).
    - `Target Position = Vector2(110, 0)` (далеко вперёд — гоблин видит на несколько метров перед собой!).
+   - Включаем галочку **`Hit From Inside = true`** *(по умолчанию в Godot луч не видит объект, если начало луча уже оказалось внутри чужого коллайдера — эта галочка нужна, чтобы враг не «слеп», если игрок подошёл совсем вплотную!)*.
    - **Внимание на `Collision Mask`!** Включаем сразу **ДВА слоя: `1: Environment` (стены) и `2: Player` (игрок)**!
 
 > **Вопрос на смекалку классу:**  
@@ -197,12 +198,13 @@ func _apply_facing_visuals() -> void:
    - `@export var chase_memory_duration: float = 1.5` — сколько секунд враг «помнит» игрока после того, как увидел!  
      *(Зачем нужна память? Если игрок во время боя подпрыгнет вверх над горизонтальным лучом зрения, враг без памяти в ту же долю секунды скажет: «Ой, никого нет, пойду гулять!». А с памятью `1.5` с он продолжает преследовать прыгающего героя!).*
    - `var _target_player: Player = null` — кого преследуем, и секундомер памяти `var _chase_timer: float = 0.0`.
-   - Константа `const TURN_DEADZONE: float = 8.0` — маленький отступ по центру (`8` пикселей), чтобы враг не крутился волчком на месте, если игрок прыгает ровно у него над макушкой!
+   - `@export var turn_deadzone: float = 18.0` — «мёртвая зона» разворота по центру (шире половины модельки игрока с учётом масштаба уровня `2×`), чтобы враг спокойно останавливался, а не бегал влево-вправо на месте, если игрок прыгает ровно над ним или зашёл внутрь его спрайта!
 
 2. **🧠 Алгоритм зрения и погони простыми словами:**
    1. Каждый кадр спрашиваем `VisionRay`: во что-то упёрся (`is_colliding()`) и этот объект — `Player` (`get_collider() is Player`)? Если да — запоминаем игрока в `_target_player` и заряжаем секундомер памяти `_chase_timer = 1.5` с!
    2. Пока секундомер памяти больше `0` — враг находится в режиме погони (`is_chasing()`):
-      - Смотрим, с какой стороны от нас игрок (`delta_x = _target_player.global_position.x - global_position.x`), и поворачиваемся лицом к нему (если расстояние больше `8` пикселей).
+      - Считаем расстояние по горизонтали до игрока (`delta_x = _target_player.global_position.x - global_position.x`). Если оно меньше или равно `turn_deadzone` (`18` px) — враг уже поравнялся с игроком по оси `X`, поэтому останавливаемся (`velocity.x = 0`), чтобы не метаться туда-сюда!
+      - Иначе поворачиваемся лицом к игроку.
       - Если на пути пропасть или стена (`is_obstacle_ahead()`) — враг **останавливается у края (`velocity.x = 0`)** и грозно ждёт, а не прыгает как самоубийца с обрыва!
       - Если путь чист — бежит к игроку со скоростью `chase_speed`!
 
@@ -219,11 +221,14 @@ func is_chasing() -> bool:
 
 func process_chase() -> void:
 	var delta_x: float = _target_player.global_position.x - global_position.x
-	if absf(delta_x) > TURN_DEADZONE:
-		if delta_x < 0.0:
-			set_facing_direction(LEFT_DIRECTION)
-		else:
-			set_facing_direction(RIGHT_DIRECTION)
+	if absf(delta_x) <= turn_deadzone:
+		velocity.x = ZERO_VELOCITY
+		return
+	
+	if delta_x < 0.0:
+		set_facing_direction(LEFT_DIRECTION)
+	else:
+		set_facing_direction(RIGHT_DIRECTION)
 	
 	if is_obstacle_ahead():
 		velocity.x = ZERO_VELOCITY
@@ -248,6 +253,7 @@ func process_chase() -> void:
 1. В `scenes/enemy.tscn` внутрь `Sensors` добавляем четвёртый, короткий луч — **`AttackRay` (`RayCast2D`)**:
    - `Position = Vector2(0, 4)`, **`Target Position = Vector2(16, 0)`** (всего `16` пикселей — ровно длина выпада кинжалом!).
    - **`Collision Mask = 2` (`Player`)** — ищет только игрока вплотную перед собой!
+   - Обязательно включаем галочку **`Hit From Inside = true`**: так как у нашего гоблина специально **нет контактного урона от тела** (в отличие от манекена, гоблин — честный мечник и бьёт только оружием, как враги в *Dead Cells*!), игрок может забежать прямо внутрь модельки гоблина. Благодаря `Hit From Inside = true` луч `AttackRay` видит игрока даже изнутри его коллайдера, поэтому гоблин не ходит влево-вправо в растерянности, а сразу стоит и атакует!
 2. В `AnimatedSprite` врага добавляем две однокадровые анимации:
    - **`"windup"`** (`windup.png`) — гоблин поднял кинжал над головой и сверкнул жёлтыми глазами (замах!).
    - **`"attack"`** (`attack.png`) — резкий удар вперёд!
@@ -255,7 +261,7 @@ func process_chase() -> void:
    - Прикрепляем наш готовый скрипт **`scripts/hitbox.gd`**!
    - Снимаем галочку **`Active By Default = false`** (кинжал бьёт только в момент удара!).
    - В `Collision`: `Layer = 0`, **`Mask = 2` (`Player`)** (бьёт только игрока, не задевая себя и других гоблинов!).
-   - Внутрь `AttackHitbox` кладём `SlashSprite` (`assets/animations/enemy/slash.png`) и `CollisionShape2D` (`20 × 20` px) на смещении **`Position = Vector2(16, 2)`**, связываем `Collision Shape`.
+   - Внутрь `AttackHitbox` кладём `SlashSprite` (`Position = Vector2(16, 2)`, `assets/animations/enemy/slash.png`) и `CollisionShape2D` (`Position = Vector2(13, 2)`, размер `26 × 20` px — захватывает зону от самого центра врага до кончика клинка, чтобы удар доставал игрока, даже если тот встал вплотную внутрь спрайта врага!), связываем `Collision Shape`.
 
 ---
 
@@ -281,14 +287,37 @@ func process_chase() -> void:
       - Как только `_windup_timer` дотикал до `0` — включаем `attack_hitbox.set_active(true)`, запускаем `_attack_timer = 0.2` и показываем выпад `"attack"` с красной дугой!
       - Как только `_attack_timer` дотикал до `0` — прячем `attack_hitbox.set_active(false)` и включаем отдых `_attack_cooldown_timer = 0.5` с!
 
-3. **💻 Дописываем проверку в `process_chase()` и таймеры удара в `scripts/enemy.gd`:**
+3. **💻 Проверяем `attack_ray.is_colliding()` в самом начале `process_chase()` (ещё до разворота!) и после разворота, плюс дописываем таймеры удара в `scripts/enemy.gd`:**
 
 ```gdscript
+func process_chase() -> void:
 	if attack_ray.is_colliding():
 		velocity.x = ZERO_VELOCITY
 		if _attack_cooldown_timer <= 0.0:
 			start_attack()
 		return
+	
+	var delta_x: float = _target_player.global_position.x - global_position.x
+	if absf(delta_x) <= turn_deadzone:
+		velocity.x = ZERO_VELOCITY
+		return
+	
+	if delta_x < 0.0:
+		set_facing_direction(LEFT_DIRECTION)
+	else:
+		set_facing_direction(RIGHT_DIRECTION)
+	
+	if attack_ray.is_colliding():
+		velocity.x = ZERO_VELOCITY
+		if _attack_cooldown_timer <= 0.0:
+			start_attack()
+		return
+	
+	if is_obstacle_ahead():
+		velocity.x = ZERO_VELOCITY
+		return
+	
+	velocity.x = _facing_direction * chase_speed
 ```
 
 ```gdscript
@@ -394,8 +423,11 @@ func _on_died() -> void:
 
 > **🎬 Финальное испытание занятия (`F5`):**  
 > - Наблюдаем со стартовой тумбы, как гоблины патрулируют свои этажи, разворачиваясь от стен и краёв платформ.  
-> - Спрыгиваем в луч `VisionRay` — гоблин замечает нас, подбегает, останавливается на дистанции удара и замахивается!  
+> - Спрыгиваем в луч `VisionRay` — гоблин замечает нас, подбегает, останавливается на дистанции удара и замахивается! Даже если забежать прямо внутрь модельки гоблина, он не мечется влево-вправо, а спокойно стоит и бьёт клинком, выбивая героя из себя отталкиванием!  
 > - Опережаем его замах клавишей `J` (сбивая его удар!) или перепрыгиваем через него за спину — гоблин отлетает от `KnockbackComponent`, разворачивается к нам, а после 3-го удара подбрасывает кинжал и растворяется в облаке дыма!
+
+> **Архитектурный акцент для учеников (правило YAGNI — почему весь мозг врага пока в одном `enemy.gd`):**  
+> *«Ребята, посмотрите: здоровье, мишень `Hurtbox`, удар `Hitbox`, полоску ХП и отталкивание `KnockbackComponent` мы взяли уже готовыми кубиками-компонентами! А само поведение гоблина написали в одном скрипте `enemy.gd`. Мы специально не стали сейчас усложнять код базовыми классами врагов, пока у нас всего один вид противника. Когда в будущем мы добавим лучника или летающую летучую мышь, мы посмотрим, что у них повторяется, и вынесем общую основу отдельно по мере надобности!»*
 
 ---
 
@@ -404,6 +436,7 @@ func _on_died() -> void:
 | Что пошло не так у ученика | В чём причина | Как быстро починить |
 | :--- | :--- | :--- |
 | **Враг бешено трясётся влево-вправо на одном месте** | Луч `FloorRay` забыли сдвинуть вперёд (`Position.x = 0` вместо `10`) или он слишком короткий и не достаёт до земли. | Поставить у `FloorRay` позицию **`Position = (10, 4)`** и длину **`Target Position = (0, 18)`**. |
+| **Когда игрок стоит внутри модельки врага, враг ходит влево-вправо и не бьёт** | У `AttackRay` и `VisionRay` выключена галочка `Hit From Inside` (луч слепнет внутри коллайдера игрока) или слишком маленький `turn_deadzone`. | Включить **`Hit From Inside = true`** у `AttackRay` и `VisionRay` и поставить `turn_deadzone = 18.0`. |
 | **Враг видит игрока даже сквозь толстую каменную стену** | У луча `VisionRay` в `Collision Mask` включили только слой `2 (Player)`, забыв слой земли. | Включить у `VisionRay` в `Mask` **оба слоя: `1 (Environment)` и `2 (Player)`**. |
 | **Враг добегает до игрока и влезает прямо внутрь его спрайта** | У короткого луча `AttackRay` не включена маска `2 (Player)` или забыли `velocity.x = 0` при `attack_ray.is_colliding()`. | Включить `Mask = 2` у `AttackRay` и обнулять `velocity.x` перед `start_attack()`. |
 | **Враг повернулся влево, но всё ещё видит и бьёт вправо** | Лучи положили прямо в корень `Enemy`, а не внутрь контейнера `Sensors`, либо забыли зеркалить `sensors.scale.x`. | Положить все 4 луча внутрь узла `Sensors` и менять знак `sensors.scale.x` в `_apply_facing_visuals()`. |

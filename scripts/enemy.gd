@@ -4,11 +4,11 @@ extends CharacterBody2D
 const ZERO_VELOCITY: float = 0.0
 const LEFT_DIRECTION: float = -1.0
 const RIGHT_DIRECTION: float = 1.0
-const TURN_DEADZONE: float = 8.0
 
 @export var patrol_speed: float = 75.0
 @export var chase_speed: float = 135.0
 @export var chase_memory_duration: float = 1.5
+@export var turn_deadzone: float = 18.0
 @export var attack_windup: float = 0.25
 @export var attack_duration: float = 0.2
 @export var attack_cooldown: float = 0.55
@@ -146,12 +146,21 @@ func is_chasing() -> bool:
 	return _chase_timer > 0.0 and is_instance_valid(_target_player)
 
 func process_chase() -> void:
+	if attack_ray.is_colliding():
+		velocity.x = ZERO_VELOCITY
+		if _attack_cooldown_timer <= 0.0:
+			start_attack()
+		return
+	
 	var delta_x: float = _target_player.global_position.x - global_position.x
-	if absf(delta_x) > TURN_DEADZONE:
-		if delta_x < 0.0:
-			set_facing_direction(LEFT_DIRECTION)
-		else:
-			set_facing_direction(RIGHT_DIRECTION)
+	if absf(delta_x) <= turn_deadzone:
+		velocity.x = ZERO_VELOCITY
+		return
+	
+	if delta_x < 0.0:
+		set_facing_direction(LEFT_DIRECTION)
+	else:
+		set_facing_direction(RIGHT_DIRECTION)
 	
 	if attack_ray.is_colliding():
 		velocity.x = ZERO_VELOCITY
