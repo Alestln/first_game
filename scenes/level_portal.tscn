@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://daportlscn001"]
+
+[ext_resource type="Script" uid="uid://dalvlportl001" path="res://scripts/level_portal.gd" id="1_portal_script"]
+[ext_resource type="Texture2D" uid="uid://daportal00001" path="res://assets/animations/portal/portal.png" id="2_portal_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0"]
+atlas = ExtResource("2_portal_tex")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1"]
+atlas = ExtResource("2_portal_tex")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p2"]
+atlas = ExtResource("2_portal_tex")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p3"]
+atlas = ExtResource("2_portal_tex")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_portal"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p3")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_portal"]
+size = Vector2(18, 26)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font_size = 8
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="LevelPortal" type="Area2D" node_paths=PackedStringArray("animated_sprite", "hint_label")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_portal_script")
+animated_sprite = NodePath("AnimatedSprite")
+hint_label = NodePath("HintLabel")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_portal")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_portal")
+
+[node name="HintLabel" type="Label" parent="."]
+offset_left = -36.0
+offset_top = -30.0
+offset_right = 36.0
+offset_bottom = -16.0
+text = "Монет: 0/5"
+label_settings = SubResource("LabelSettings_hint")
+horizontal_alignment = 1

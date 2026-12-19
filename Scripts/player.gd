@@ -14,7 +14,6 @@ static var instance: Player
 @export_range(0.0, 1.0) var hit_flash_alpha: float = 0.35
 
 @export var animated_sprite: AnimatedSprite2D
-@export var coin_wallet: CoinWallet
 @export var health_component: HealthComponent
 @export var hurtbox: Hurtbox
 @export var knockback_component: KnockbackComponent
@@ -48,13 +47,17 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	assert(animated_sprite != null, "%s: 'animated_sprite' обязателен для работы!" % name)
-	assert(coin_wallet != null, "%s: 'coin_wallet' обязателен для работы!" % name)
 	assert(health_component != null, "%s: 'health_component' обязателен для работы!" % name)
 	assert(hurtbox != null, "%s: 'hurtbox' обязателен для работы!" % name)
 	assert(attack_hitbox != null, "%s: 'attack_hitbox' обязателен для работы!" % name)
 	
+	var saved_health: int = GameManager.sync_player_health(health_component.max_health)
+	health_component.set_health(saved_health)
+	
+	health_component.health_changed.connect(_on_health_changed)
 	hurtbox.hit_received.connect(_on_hurtbox_hit_received)
 	health_component.died.connect(_on_died)
+	GameManager.player_heal_requested.connect(_on_heal_requested)
 
 static func set_movement_enabled(enabled: bool) -> void:
 	assert(instance != null, "Player: экземпляр игрока отсутствует на сцене!")
@@ -172,6 +175,14 @@ func play_animation() -> void:
 		State.HURT:
 			animated_sprite.play("hit")
 
+func _on_health_changed(current_health: int, max_health: int) -> void:
+	GameManager.update_player_health(current_health, max_health)
+
+func _on_heal_requested(amount: int) -> void:
+	if health_component.current_health <= HealthComponent.MIN_HEALTH:
+		return
+	health_component.set_health(health_component.current_health + amount)
+
 func _on_hurtbox_hit_received(_knockback: Vector2) -> void:
 	stop_attack()
 	play_hit_flash()
@@ -193,4 +204,4 @@ func play_hit_flash() -> void:
 	_hit_tween.tween_property(animated_sprite, "modulate:a", FULL_ALPHA, half_step)
 
 func _on_died() -> void:
-	get_tree().call_deferred("reload_current_scene")
+	GameManager.restart_after_death()

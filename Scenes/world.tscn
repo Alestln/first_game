@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" path="res://scenes/damage_zone.tscn" id="13_damage_zone"]
 [ext_resource type="PackedScene" uid="uid://c7dmyscene001" path="res://scenes/training_dummy.tscn" id="14_training_dummy"]
 [ext_resource type="PackedScene" uid="uid://c8enemyscn001" path="res://scenes/enemy.tscn" id="15_enemy"]
+[ext_resource type="PackedScene" uid="uid://daportlscn001" path="res://scenes/level_portal.tscn" id="16_portal"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5a7ea"]
 texture = ExtResource("1_go701")
@@ -198,6 +199,12 @@ tile_set = SubResource("TileSet_wwt87")
 tile_map_data = PackedByteArray("AAAqAAwAAAAAAAAAAgAoAAsAAAAAAAAAAQAjABEAAAAAAAAAAgA7AAQAAAAAAAAAAQA5AAUAAAAAAAAAAQAzAAgAAAAAAAAAAQASAAwAAAAAAAAAAQASAAcAAAAAAAAAAQASAAUAAAAAAAAAAQAiABEAAAAAAAAAAgAYAAwAAAAAAAAAAQAVAAwAAAAAAAAAAQBxABEAAAAAAAAAAgBuABAAAAAAAAAAAQBsABEAAAAAAAAAAgB2ABAAAAAAAAAAAQB0ABAAAAAAAAAAAQByABEAAAAAAAAAAgA/AAoAAAAAAAAAAQA+AAcAAAAAAAAAAQA9AAUAAAAAAAAAAQBrABEAAAAAAAAAAgBoABAAAAAAAAAAAQBAAA0AAAAAAAAAAQA=")
 tile_set = SubResource("TileSet_objects")
 
+[node name="LevelPortal" parent="." instance=ExtResource("16_portal")]
+position = Vector2(2336, 256)
+scale = Vector2(2, 2)
+next_scene_path = "res://scenes/level_2.tscn"
+required_coins = 5
+
 [node name="IntroPath" type="Path2D" parent="." unique_id=484201222 node_paths=PackedStringArray("path_follow")]
 curve = SubResource("Curve2D_w7kh3")
 script = ExtResource("9_7r4gi")
@@ -243,15 +250,6 @@ script = ExtResource("11_frame")
 
 [node name="HUD" parent="." unique_id=978496496 instance=ExtResource("12_hud")]
 
-[node name="HealthBar" parent="HUD/MarginContainer/TopBar/HealthBox" index="0" node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../../../../Player/HealthComponent")
-
-[node name="HeartsBar" parent="HUD/MarginContainer/TopBar/HealthBox" index="1" node_paths=PackedStringArray("health_component")]
-health_component = NodePath("../../../../../Player/HealthComponent")
-
-[node name="CoinLabel" parent="HUD/MarginContainer/TopBar/CoinBox" index="1" node_paths=PackedStringArray("coin_wallet")]
-coin_wallet = NodePath("../../../../../Player/CoinWallet")
-
 [node name="Dummies" type="Node2D" parent="." unique_id=81250742]
 
 [node name="TrainingDummy" parent="Dummies" unique_id=1583760784 instance=ExtResource("14_training_dummy")]
@@ -268,18 +266,12 @@ scale = Vector2(2, 2)
 
 [node name="Enemies" type="Node2D" parent="." unique_id=760067676]
 
-[node name="Enemy3" parent="Enemies" unique_id=2048045875 instance=ExtResource("15_enemy")]
-position = Vector2(1150, 256)
-scale = Vector2(2, 2)
-start_facing_left = true
-
-[node name="Enemy4" parent="Enemies" unique_id=404459701 instance=ExtResource("15_enemy")]
-position = Vector2(2120, 256)
-scale = Vector2(2, 2)
-start_facing_left = true
-
 [node name="EnemyPlatform" parent="Enemies" unique_id=1728749249 instance=ExtResource("15_enemy")]
 position = Vector2(336, 192)
+scale = Vector2(2, 2)
+
+[node name="EnemyBridge" parent="Enemies" unique_id=2048045875 instance=ExtResource("15_enemy")]
+position = Vector2(648, 176)
 scale = Vector2(2, 2)
 
 [node name="EnemyField" parent="Enemies" unique_id=767499529 instance=ExtResource("15_enemy")]
@@ -291,8 +283,6 @@ start_facing_left = true
 position = Vector2(2120, 256)
 scale = Vector2(2, 2)
 start_facing_left = true
-
-[node name="Enemies2" type="Node2D" parent="." unique_id=1326732035]
 
 [connection signal="body_entered" from="TileMapLayers/Objects/Coin" to="TileMapLayers/Objects/Coin" method="_on_body_entered"]
 [connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@23992" to="TileMapLayers/Objects/@Area2D@23992" method="_on_body_entered"]
@@ -313,6 +303,3 @@ start_facing_left = true
 [connection signal="body_entered" from="TileMapLayers/Objects/@Area2D@24012" to="TileMapLayers/Objects/@Area2D@24012" method="_on_body_entered"]
 [connection signal="body_entered" from="CameraRoom" to="CameraRoom" method="_on_body_entered"]
 [connection signal="body_exited" from="CameraRoom" to="CameraRoom" method="_on_body_exited"]
-
-[editable path="Player"]
-[editable path="HUD"]

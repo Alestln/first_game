@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 const ZERO_VELOCITY: float = 0.0
 
+@export var score_reward: int = 50
 @export var animated_sprite: AnimatedSprite2D
 @export var health_component: HealthComponent
 @export var hurtbox: Hurtbox
@@ -44,6 +45,8 @@ func _on_died() -> void:
 	_is_destroyed = true
 	hitbox.set_active(false)
 	hurtbox.set_deferred("monitorable", false)
+	if score_reward > 0:
+		GameManager.add_score(score_reward)
 	
 	animated_sprite.play("destroy")
 	await animated_sprite.animation_finished

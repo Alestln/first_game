@@ -37,6 +37,9 @@ func take_damage(amount: int) -> bool:
 	
 	return true
 
+func set_health(value: int) -> void:
+	_set_health(value)
+
 func _set_health(value: int) -> void:
 	_current_health = clampi(value, MIN_HEALTH, max_health)
 	health_changed.emit(_current_health, max_health)

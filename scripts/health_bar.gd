@@ -6,13 +6,15 @@ extends TextureProgressBar
 var _health_tween: Tween
 
 func _ready() -> void:
-	assert(health_component != null, "%s: 'health_component' обязателен для работы!" % name)
-	
 	min_value = HealthComponent.MIN_HEALTH
-	max_value = health_component.max_health
-	value = health_component.current_health
-	
-	health_component.health_changed.connect(_on_health_changed)
+	if health_component != null:
+		max_value = health_component.max_health
+		value = health_component.current_health
+		health_component.health_changed.connect(_on_health_changed)
+	else:
+		max_value = GameManager.player_max_health
+		value = GameManager.player_health
+		GameManager.player_health_changed.connect(_on_health_changed)
 
 func _on_health_changed(current_health: int, max_health_value: int) -> void:
 	max_value = max_health_value

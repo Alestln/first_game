@@ -12,6 +12,7 @@ const RIGHT_DIRECTION: float = 1.0
 @export var attack_windup: float = 0.25
 @export var attack_duration: float = 0.2
 @export var attack_cooldown: float = 0.55
+@export var score_reward: int = 100
 @export var start_facing_left: bool = false
 
 @export var animated_sprite: AnimatedSprite2D
@@ -266,6 +267,8 @@ func _on_died() -> void:
 	hurtbox.set_deferred("monitorable", false)
 	if health_bar != null:
 		health_bar.visible = false
+	if score_reward > 0:
+		GameManager.add_score(score_reward)
 	
 	animated_sprite.play("death")
 	await animated_sprite.animation_finished

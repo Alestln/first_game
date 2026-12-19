@@ -9,13 +9,14 @@
 [ext_resource type="Texture2D" path="res://assets/ui/heart_empty.png" id="7_heart_empty"]
 [ext_resource type="Texture2D" uid="uid://dqgltcng6sefe" path="res://assets/animations/coin/gold_spin.png" id="8_gold_spin"]
 [ext_resource type="Script" path="res://scripts/coin_counter.gd" id="9_coin_counter"]
+[ext_resource type="Script" uid="uid://dascorecnt001" path="res://scripts/score_counter.gd" id="11_score_counter"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_coin_icon"]
 atlas = ExtResource("8_gold_spin")
 region = Rect2(0, 0, 25, 25)
 
-[sub_resource type="LabelSettings" id="LabelSettings_coin"]
-font_size = 16
+[sub_resource type="LabelSettings" id="LabelSettings_hud"]
+font_size = 15
 outline_size = 4
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 2
@@ -43,6 +44,7 @@ mouse_filter = 2
 
 [node name="HealthBox" type="VBoxContainer" parent="MarginContainer/TopBar"]
 layout_mode = 2
+size_flags_horizontal = 2
 size_flags_vertical = 0
 mouse_filter = 2
 theme_override_constants/separation = 4
@@ -66,24 +68,38 @@ script = ExtResource("5_hearts_script")
 full_heart_texture = ExtResource("6_heart_full")
 empty_heart_texture = ExtResource("7_heart_empty")
 
-[node name="CoinBox" type="HBoxContainer" parent="MarginContainer/TopBar"]
+[node name="RightStats" type="HBoxContainer" parent="MarginContainer/TopBar"]
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 0
 mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/TopBar/RightStats"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Очки: 0"
+label_settings = SubResource("LabelSettings_hud")
+vertical_alignment = 1
+script = ExtResource("11_score_counter")
+
+[node name="CoinBox" type="HBoxContainer" parent="MarginContainer/TopBar/RightStats"]
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
 theme_override_constants/separation = 4
 
-[node name="CoinIcon" type="TextureRect" parent="MarginContainer/TopBar/CoinBox"]
+[node name="CoinIcon" type="TextureRect" parent="MarginContainer/TopBar/RightStats/CoinBox"]
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 texture = SubResource("AtlasTexture_coin_icon")
 stretch_mode = 5
 
-[node name="CoinLabel" type="Label" parent="MarginContainer/TopBar/CoinBox"]
+[node name="CoinLabel" type="Label" parent="MarginContainer/TopBar/RightStats/CoinBox"]
 layout_mode = 2
 size_flags_vertical = 4
 text = "0"
-label_settings = SubResource("LabelSettings_coin")
+label_settings = SubResource("LabelSettings_hud")
 vertical_alignment = 1
 script = ExtResource("9_coin_counter")
