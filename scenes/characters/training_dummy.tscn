@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://c7dmyscene001"]
 
-[ext_resource type="Script" uid="uid://c7trndummy001" path="res://scripts/training_dummy.gd" id="1_dummy_script"]
+[ext_resource type="Script" uid="uid://c7trndummy001" path="res://scripts/characters/training_dummy.gd" id="1_dummy_script"]
 [ext_resource type="Texture2D" uid="uid://c7dmyidle0004" path="res://assets/animations/training_dummy/idle.png" id="2_dummy_idle"]
 [ext_resource type="Texture2D" uid="uid://c7dmyhit00005" path="res://assets/animations/training_dummy/hit.png" id="3_dummy_hit"]
-[ext_resource type="Script" uid="uid://chc0142th8496" path="res://scripts/health_component.gd" id="4_health"]
-[ext_resource type="Script" uid="uid://c7hurtbox0001" path="res://scripts/hurtbox.gd" id="5_hurtbox"]
-[ext_resource type="Script" uid="uid://c7hitbox00001" path="res://scripts/hitbox.gd" id="6_hitbox"]
+[ext_resource type="Script" uid="uid://chc0142th8496" path="res://scripts/components/health_component.gd" id="4_health"]
+[ext_resource type="Script" uid="uid://c7hurtbox0001" path="res://scripts/components/hurtbox.gd" id="5_hurtbox"]
+[ext_resource type="Script" uid="uid://c7hitbox00001" path="res://scripts/components/hitbox.gd" id="6_hitbox"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_under.png" id="7_bar_under"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_over.png" id="8_bar_over"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_progress.png" id="9_bar_prog"]
-[ext_resource type="Script" path="res://scripts/health_bar.gd" id="10_health_bar"]
+[ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="10_health_bar"]
 [ext_resource type="Texture2D" uid="uid://c7dmydst00006" path="res://assets/animations/training_dummy/destroy.png" id="11_dummy_destroy"]
-[ext_resource type="Script" uid="uid://c7knockbck001" path="res://scripts/knockback_component.gd" id="12_knockback"]
+[ext_resource type="Script" uid="uid://c7knockbck001" path="res://scripts/components/knockback_component.gd" id="12_knockback"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dst_0"]
 atlas = ExtResource("11_dummy_destroy")

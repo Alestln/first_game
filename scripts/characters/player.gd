@@ -12,9 +12,10 @@ static var instance: Player
 @export var attack_cooldown: float = 0.35
 @export var hit_flash_interval: float = 0.12
 @export_range(0.0, 1.0) var hit_flash_alpha: float = 0.35
+@export var score_per_heal: int = 200
+@export var score_heal_amount: int = 1
 
 @export var animated_sprite: AnimatedSprite2D
-@export var coin_wallet: CoinWallet
 @export var health_component: HealthComponent
 @export var hurtbox: Hurtbox
 @export var knockback_component: KnockbackComponent
@@ -36,6 +37,7 @@ var can_move: bool = true
 
 var _attack_timer: float = 0.0
 var _attack_cooldown_timer: float = 0.0
+var _next_heal_score: int = 0
 var _hit_tween: Tween
 
 func _enter_tree() -> void:
@@ -48,13 +50,18 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	assert(animated_sprite != null, "%s: 'animated_sprite' обязателен для работы!" % name)
-	assert(coin_wallet != null, "%s: 'coin_wallet' обязателен для работы!" % name)
 	assert(health_component != null, "%s: 'health_component' обязателен для работы!" % name)
 	assert(hurtbox != null, "%s: 'hurtbox' обязателен для работы!" % name)
 	assert(attack_hitbox != null, "%s: 'attack_hitbox' обязателен для работы!" % name)
 	
+	var saved_health: int = GameManager.player_data.sync_health(health_component.max_health)
+	health_component.set_health(saved_health)
+	_init_score_heal_threshold()
+	
+	health_component.health_changed.connect(_on_health_changed)
 	hurtbox.hit_received.connect(_on_hurtbox_hit_received)
 	health_component.died.connect(_on_died)
+	EventBus.score_changed.connect(_on_score_changed)
 
 static func set_movement_enabled(enabled: bool) -> void:
 	assert(instance != null, "Player: экземпляр игрока отсутствует на сцене!")
@@ -172,6 +179,22 @@ func play_animation() -> void:
 		State.HURT:
 			animated_sprite.play("hit")
 
+func _init_score_heal_threshold() -> void:
+	if score_per_heal <= 0:
+		return
+	_next_heal_score = ((GameManager.player_data.score / score_per_heal) + 1) * score_per_heal
+
+func _on_health_changed(current_health: int, max_health: int) -> void:
+	GameManager.player_data.update_health(current_health, max_health)
+
+func _on_score_changed(total_score: int) -> void:
+	if score_per_heal <= 0 or health_component.current_health <= HealthComponent.MIN_HEALTH:
+		return
+	
+	while total_score >= _next_heal_score:
+		_next_heal_score += score_per_heal
+		health_component.set_health(health_component.current_health + score_heal_amount)
+
 func _on_hurtbox_hit_received(_knockback: Vector2) -> void:
 	stop_attack()
 	play_hit_flash()
@@ -193,4 +216,4 @@ func play_hit_flash() -> void:
 	_hit_tween.tween_property(animated_sprite, "modulate:a", FULL_ALPHA, half_step)
 
 func _on_died() -> void:
-	get_tree().call_deferred("reload_current_scene")
+	GameManager.restart_after_death()
