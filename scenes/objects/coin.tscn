@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://yfsd1w4reptb"]
 
-[ext_resource type="Script" uid="uid://cgc4dgal3yo8f" path="res://scripts/coin.gd" id="1_11l1o"]
+[ext_resource type="Script" uid="uid://cgc4dgal3yo8f" path="res://scripts/objects/coin.gd" id="1_11l1o"]
 [ext_resource type="Texture2D" uid="uid://bqo1fi4r7v3l2" path="res://assets/animations/coin/gold_collect.png" id="1_i64fm"]
 [ext_resource type="Texture2D" uid="uid://dqgltcng6sefe" path="res://assets/animations/coin/gold_spin.png" id="2_11l1o"]
 

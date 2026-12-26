@@ -1,15 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/health_bar.gd" id="1_health_bar"]
+[ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="1_health_bar"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_under.png" id="2_under"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_over.png" id="3_over"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_progress.png" id="4_prog"]
-[ext_resource type="Script" path="res://scripts/hearts_bar.gd" id="5_hearts_script"]
-[ext_resource type="Texture2D" path="res://assets/ui/heart_full.png" id="6_heart_full"]
-[ext_resource type="Texture2D" path="res://assets/ui/heart_empty.png" id="7_heart_empty"]
 [ext_resource type="Texture2D" uid="uid://dqgltcng6sefe" path="res://assets/animations/coin/gold_spin.png" id="8_gold_spin"]
-[ext_resource type="Script" path="res://scripts/coin_counter.gd" id="9_coin_counter"]
-[ext_resource type="Script" uid="uid://dascorecnt001" path="res://scripts/score_counter.gd" id="11_score_counter"]
+[ext_resource type="Script" path="res://scripts/ui/coin_counter.gd" id="9_coin_counter"]
+[ext_resource type="Script" uid="uid://dascorecnt001" path="res://scripts/ui/score_counter.gd" id="11_score_counter"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_coin_icon"]
 atlas = ExtResource("8_gold_spin")
@@ -59,14 +56,6 @@ texture_over = ExtResource("3_over")
 texture_progress = ExtResource("4_prog")
 texture_progress_offset = Vector2(3, 3)
 script = ExtResource("1_health_bar")
-
-[node name="HeartsBar" type="HBoxContainer" parent="MarginContainer/TopBar/HealthBox"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 3
-script = ExtResource("5_hearts_script")
-full_heart_texture = ExtResource("6_heart_full")
-empty_heart_texture = ExtResource("7_heart_empty")
 
 [node name="RightStats" type="HBoxContainer" parent="MarginContainer/TopBar"]
 layout_mode = 2

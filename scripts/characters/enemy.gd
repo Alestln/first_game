@@ -268,7 +268,7 @@ func _on_died() -> void:
 	if health_bar != null:
 		health_bar.visible = false
 	if score_reward > 0:
-		GameManager.add_score(score_reward)
+		GameManager.player_data.add_score(score_reward)
 	
 	animated_sprite.play("death")
 	await animated_sprite.animation_finished

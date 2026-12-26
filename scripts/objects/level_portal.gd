@@ -18,10 +18,10 @@ var _is_entering: bool = false
 func _ready() -> void:
 	assert(is_final_portal or next_scene_path != "", "%s: укажите 'next_scene_path' или включите 'is_final_portal'!" % name)
 	
-	_initial_coins = GameManager.coins
+	_initial_coins = GameManager.player_data.coins
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
-	GameManager.coin_collected.connect(_on_coin_collected)
+	EventBus.coins_changed.connect(_on_coins_changed)
 	_update_portal_visuals()
 
 func _process(_delta: float) -> void:
@@ -36,7 +36,7 @@ func _enter_portal() -> void:
 	else:
 		GameManager.change_level(next_scene_path)
 
-func _on_coin_collected(_total_coins: int) -> void:
+func _on_coins_changed(_total_coins: int) -> void:
 	_update_portal_visuals()
 
 func _on_body_entered(body: Node2D) -> void:
@@ -50,7 +50,7 @@ func _on_body_exited(body: Node2D) -> void:
 		_update_portal_visuals()
 
 func _update_portal_visuals() -> void:
-	var collected_on_level: int = maxi(0, GameManager.coins - _initial_coins)
+	var collected_on_level: int = maxi(0, GameManager.player_data.coins - _initial_coins)
 	_is_unlocked = collected_on_level >= required_coins
 	
 	if animated_sprite != null:

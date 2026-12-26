@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://c7hitbox00001" path="res://scripts/hitbox.gd" id="1_hitbox_script"]
+[ext_resource type="Script" uid="uid://c7hitbox00001" path="res://scripts/components/hitbox.gd" id="1_hitbox_script"]
 [ext_resource type="Texture2D" uid="uid://btgtve4vl18kj" path="res://assets/traps/spikes.png" id="2_spikes_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spikes"]

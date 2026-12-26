@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8enemyscn001"]
 
-[ext_resource type="Script" uid="uid://c8enemyscr001" path="res://scripts/enemy.gd" id="1_enemy_script"]
+[ext_resource type="Script" uid="uid://c8enemyscr001" path="res://scripts/characters/enemy.gd" id="1_enemy_script"]
 [ext_resource type="Texture2D" uid="uid://c8enmidle0001" path="res://assets/animations/enemy/idle.png" id="2_idle"]
 [ext_resource type="Texture2D" uid="uid://c8enmrun00002" path="res://assets/animations/enemy/run.png" id="3_run"]
 [ext_resource type="Texture2D" uid="uid://c8enmwnd00003" path="res://assets/animations/enemy/windup.png" id="4_windup"]
@@ -8,14 +8,14 @@
 [ext_resource type="Texture2D" uid="uid://c8enmsls00005" path="res://assets/animations/enemy/slash.png" id="6_slash"]
 [ext_resource type="Texture2D" uid="uid://c8enmhit00006" path="res://assets/animations/enemy/hit.png" id="7_hit"]
 [ext_resource type="Texture2D" uid="uid://c8enmdth00007" path="res://assets/animations/enemy/death.png" id="8_death"]
-[ext_resource type="Script" uid="uid://chc0142th8496" path="res://scripts/health_component.gd" id="9_health"]
-[ext_resource type="Script" uid="uid://c7hurtbox0001" path="res://scripts/hurtbox.gd" id="10_hurtbox"]
-[ext_resource type="Script" uid="uid://c7hitbox00001" path="res://scripts/hitbox.gd" id="11_hitbox"]
-[ext_resource type="Script" uid="uid://c7knockbck001" path="res://scripts/knockback_component.gd" id="12_knockback"]
+[ext_resource type="Script" uid="uid://chc0142th8496" path="res://scripts/components/health_component.gd" id="9_health"]
+[ext_resource type="Script" uid="uid://c7hurtbox0001" path="res://scripts/components/hurtbox.gd" id="10_hurtbox"]
+[ext_resource type="Script" uid="uid://c7hitbox00001" path="res://scripts/components/hitbox.gd" id="11_hitbox"]
+[ext_resource type="Script" uid="uid://c7knockbck001" path="res://scripts/components/knockback_component.gd" id="12_knockback"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_under.png" id="13_bar_under"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_over.png" id="14_bar_over"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_progress.png" id="15_bar_prog"]
-[ext_resource type="Script" path="res://scripts/health_bar.gd" id="16_health_bar"]
+[ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="16_health_bar"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
 atlas = ExtResource("2_idle")

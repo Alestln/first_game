@@ -15,7 +15,9 @@ func collect() -> void:
 	is_collected = true
 	collision_shape.set_deferred("disabled", true)
 	
-	GameManager.collect_coin(coin_value, score_value)
+	GameManager.player_data.add_coins(coin_value)
+	if score_value > 0:
+		GameManager.player_data.add_score(score_value)
 	
 	animated_sprite.play("collect")
 	await animated_sprite.animation_finished

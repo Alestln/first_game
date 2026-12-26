@@ -46,7 +46,7 @@ func _on_died() -> void:
 	hitbox.set_active(false)
 	hurtbox.set_deferred("monitorable", false)
 	if score_reward > 0:
-		GameManager.add_score(score_reward)
+		GameManager.player_data.add_score(score_reward)
 	
 	animated_sprite.play("destroy")
 	await animated_sprite.animation_finished

@@ -12,9 +12,9 @@ func _ready() -> void:
 		value = health_component.current_health
 		health_component.health_changed.connect(_on_health_changed)
 	else:
-		max_value = GameManager.player_max_health
-		value = GameManager.player_health
-		GameManager.player_health_changed.connect(_on_health_changed)
+		max_value = GameManager.player_data.max_health
+		value = GameManager.player_data.current_health
+		EventBus.player_health_changed.connect(_on_health_changed)
 
 func _on_health_changed(current_health: int, max_health_value: int) -> void:
 	max_value = max_health_value
