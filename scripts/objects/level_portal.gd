@@ -7,6 +7,7 @@ const ENTER_PROMPT: String = "[E] Войти"
 @export_file("*.tscn") var next_scene_path: String
 @export var is_final_portal: bool = false
 @export var required_coins: int = 5
+@export var enter_sound: AudioStream
 @export var animated_sprite: AnimatedSprite2D
 @export var hint_label: Label
 
@@ -31,6 +32,7 @@ func _process(_delta: float) -> void:
 
 func _enter_portal() -> void:
 	_is_entering = true
+	AudioManager.play_global_sfx(enter_sound)
 	if is_final_portal:
 		GameManager.finish_game()
 	else:

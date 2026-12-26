@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dqgltcng6sefe" path="res://assets/animations/coin/gold_spin.png" id="8_gold_spin"]
 [ext_resource type="Script" path="res://scripts/ui/coin_counter.gd" id="9_coin_counter"]
 [ext_resource type="Script" uid="uid://dascorecnt001" path="res://scripts/ui/score_counter.gd" id="11_score_counter"]
+[ext_resource type="PackedScene" uid="uid://daaudsetscn01" path="res://scenes/ui/audio_settings.tscn" id="12_audio_settings"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_coin_icon"]
 atlas = ExtResource("8_gold_spin")
@@ -92,3 +93,13 @@ text = "0"
 label_settings = SubResource("LabelSettings_hud")
 vertical_alignment = 1
 script = ExtResource("9_coin_counter")
+
+[node name="AudioButton" type="Button" parent="MarginContainer/TopBar/RightStats"]
+layout_mode = 2
+size_flags_vertical = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 11
+text = "Звук [Esc]"
+
+[node name="AudioSettings" parent="." node_paths=PackedStringArray("toggle_button") instance=ExtResource("12_audio_settings")]
+toggle_button = NodePath("../MarginContainer/TopBar/RightStats/AudioButton")

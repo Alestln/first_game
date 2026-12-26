@@ -12,6 +12,9 @@
 [ext_resource type="Script" uid="uid://c7hurtbox0001" path="res://scripts/components/hurtbox.gd" id="11_hurtbox"]
 [ext_resource type="Script" uid="uid://c7hitbox00001" path="res://scripts/components/hitbox.gd" id="12_hitbox"]
 [ext_resource type="Script" uid="uid://c7knockbck001" path="res://scripts/components/knockback_component.gd" id="13_knockback"]
+[ext_resource type="AudioStream" uid="uid://dasfxjump0001" path="res://assets/audio/sfx/jump.wav" id="14_jump_sfx"]
+[ext_resource type="AudioStream" uid="uid://dasfxswing001" path="res://assets/audio/sfx/attack_swing.wav" id="15_swing_sfx"]
+[ext_resource type="AudioStream" uid="uid://dasfxplrhit01" path="res://assets/audio/sfx/player_hurt.wav" id="16_hurt_sfx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
 atlas = ExtResource("3_fjrip")
@@ -228,7 +231,22 @@ size = Vector2(12, 20)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
 size = Vector2(20, 22)
 
-[node name="Player" type="CharacterBody2D" unique_id=1713449004 node_paths=PackedStringArray("animated_sprite", "health_component", "hurtbox", "knockback_component", "attack_hitbox")]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jump"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("14_jump_sfx")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_attack"]
+random_pitch = 1.12
+streams_count = 1
+stream_0/stream = ExtResource("15_swing_sfx")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hurt"]
+random_pitch = 1.08
+streams_count = 1
+stream_0/stream = ExtResource("16_hurt_sfx")
+
+[node name="Player" type="CharacterBody2D" unique_id=1713449004 node_paths=PackedStringArray("animated_sprite", "health_component", "hurtbox", "knockback_component", "attack_hitbox", "jump_sound", "attack_sound", "hurt_sound")]
 collision_layer = 2
 script = ExtResource("1_qlg0r")
 animated_sprite = NodePath("AnimatedSprite")
@@ -236,6 +254,9 @@ health_component = NodePath("HealthComponent")
 hurtbox = NodePath("Hurtbox")
 knockback_component = NodePath("KnockbackComponent")
 attack_hitbox = NodePath("AttackHitbox")
+jump_sound = NodePath("Sounds/JumpSound")
+attack_sound = NodePath("Sounds/AttackSound")
+hurt_sound = NodePath("Sounds/HurtSound")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=1516518533]
 sprite_frames = SubResource("SpriteFrames_0lyci")
@@ -282,3 +303,20 @@ debug_color = Color(0.95, 0.2, 0.25, 0.42)
 script = ExtResource("13_knockback")
 body = NodePath("..")
 hurtbox = NodePath("../Hurtbox")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="."]
+current = true
+
+[node name="Sounds" type="Node2D" parent="."]
+
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_jump")
+bus = &"SFX"
+
+[node name="AttackSound" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_attack")
+bus = &"SFX"
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_hurt")
+bus = &"SFX"

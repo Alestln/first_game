@@ -12,6 +12,8 @@
 [ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="10_health_bar"]
 [ext_resource type="Texture2D" uid="uid://c7dmydst00006" path="res://assets/animations/training_dummy/destroy.png" id="11_dummy_destroy"]
 [ext_resource type="Script" uid="uid://c7knockbck001" path="res://scripts/components/knockback_component.gd" id="12_knockback"]
+[ext_resource type="AudioStream" uid="uid://dasfxdmyhit01" path="res://assets/audio/sfx/dummy_hit.wav" id="13_dmy_hit_sfx"]
+[ext_resource type="AudioStream" uid="uid://dasfxdmydst01" path="res://assets/audio/sfx/dummy_destroy.wav" id="14_dmy_dst_sfx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dst_0"]
 atlas = ExtResource("11_dummy_destroy")
@@ -81,7 +83,12 @@ size = Vector2(18, 28)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
 size = Vector2(16, 22)
 
-[node name="TrainingDummy" type="CharacterBody2D" node_paths=PackedStringArray("animated_sprite", "health_component", "hurtbox", "hitbox", "knockback_component")]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dmy_hit"]
+random_pitch = 1.12
+streams_count = 1
+stream_0/stream = ExtResource("13_dmy_hit_sfx")
+
+[node name="TrainingDummy" type="CharacterBody2D" node_paths=PackedStringArray("animated_sprite", "health_component", "hurtbox", "hitbox", "knockback_component", "hurt_sound", "destroy_sound")]
 collision_layer = 8
 collision_mask = 1
 script = ExtResource("1_dummy_script")
@@ -90,6 +97,8 @@ health_component = NodePath("HealthComponent")
 hurtbox = NodePath("Hurtbox")
 hitbox = NodePath("Hitbox")
 knockback_component = NodePath("KnockbackComponent")
+hurt_sound = NodePath("Sounds/HurtSound")
+destroy_sound = NodePath("Sounds/DestroySound")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_dummy")
@@ -151,3 +160,15 @@ script = ExtResource("12_knockback")
 body = NodePath("..")
 hurtbox = NodePath("../Hurtbox")
 knockback_friction = 650.0
+
+[node name="Sounds" type="Node2D" parent="."]
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_dmy_hit")
+max_distance = 420.0
+bus = &"SFX"
+
+[node name="DestroySound" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = ExtResource("14_dmy_dst_sfx")
+max_distance = 420.0
+bus = &"SFX"

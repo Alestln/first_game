@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" path="res://assets/ui/bar_over.png" id="14_bar_over"]
 [ext_resource type="Texture2D" path="res://assets/ui/bar_progress.png" id="15_bar_prog"]
 [ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="16_health_bar"]
+[ext_resource type="AudioStream" uid="uid://dasfxswing001" path="res://assets/audio/sfx/attack_swing.wav" id="17_enm_atk_sfx"]
+[ext_resource type="AudioStream" uid="uid://dasfxenmhit01" path="res://assets/audio/sfx/enemy_hit.wav" id="18_enm_hit_sfx"]
+[ext_resource type="AudioStream" uid="uid://dasfxenmdth01" path="res://assets/audio/sfx/enemy_death.wav" id="19_enm_dth_sfx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
 atlas = ExtResource("2_idle")
@@ -173,7 +176,17 @@ size = Vector2(16, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_attack"]
 size = Vector2(26, 20)
 
-[node name="Enemy" type="CharacterBody2D" node_paths=PackedStringArray("animated_sprite", "sensors", "wall_ray", "floor_ray", "vision_ray", "attack_ray", "health_component", "hurtbox", "attack_hitbox", "knockback_component", "health_bar")]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_enm_atk"]
+random_pitch = 1.12
+streams_count = 1
+stream_0/stream = ExtResource("17_enm_atk_sfx")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_enm_hit"]
+random_pitch = 1.1
+streams_count = 1
+stream_0/stream = ExtResource("18_enm_hit_sfx")
+
+[node name="Enemy" type="CharacterBody2D" node_paths=PackedStringArray("animated_sprite", "sensors", "wall_ray", "floor_ray", "vision_ray", "attack_ray", "health_component", "hurtbox", "attack_hitbox", "knockback_component", "health_bar", "attack_sound", "hurt_sound", "death_sound")]
 collision_layer = 8
 collision_mask = 1
 script = ExtResource("1_enemy_script")
@@ -188,6 +201,9 @@ hurtbox = NodePath("Hurtbox")
 attack_hitbox = NodePath("AttackHitbox")
 knockback_component = NodePath("KnockbackComponent")
 health_bar = NodePath("HealthBar")
+attack_sound = NodePath("Sounds/AttackSound")
+hurt_sound = NodePath("Sounds/HurtSound")
+death_sound = NodePath("Sounds/DeathSound")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_enemy")
@@ -275,3 +291,20 @@ texture_progress = ExtResource("15_bar_prog")
 texture_progress_offset = Vector2(3, 3)
 script = ExtResource("16_health_bar")
 health_component = NodePath("../HealthComponent")
+
+[node name="Sounds" type="Node2D" parent="."]
+
+[node name="AttackSound" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_enm_atk")
+max_distance = 420.0
+bus = &"SFX"
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = SubResource("AudioStreamRandomizer_enm_hit")
+max_distance = 420.0
+bus = &"SFX"
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = ExtResource("19_enm_dth_sfx")
+max_distance = 420.0
+bus = &"SFX"
