@@ -20,6 +20,7 @@ static var instance: Player
 @export var hurtbox: Hurtbox
 @export var knockback_component: KnockbackComponent
 @export var attack_hitbox: Hitbox
+@export var audio_listener: AudioListener2D
 @export var jump_sound: AudioStreamPlayer2D
 @export var attack_sound: AudioStreamPlayer2D
 @export var hurt_sound: AudioStreamPlayer2D
@@ -56,6 +57,9 @@ func _ready() -> void:
 	assert(health_component != null, "%s: 'health_component' обязателен для работы!" % name)
 	assert(hurtbox != null, "%s: 'hurtbox' обязателен для работы!" % name)
 	assert(attack_hitbox != null, "%s: 'attack_hitbox' обязателен для работы!" % name)
+	
+	if audio_listener != null:
+		audio_listener.make_current()
 	
 	var saved_health: int = GameManager.player_data.sync_health(health_component.max_health)
 	health_component.set_health(saved_health)

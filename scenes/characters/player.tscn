@@ -246,7 +246,7 @@ random_pitch = 1.08
 streams_count = 1
 stream_0/stream = ExtResource("16_hurt_sfx")
 
-[node name="Player" type="CharacterBody2D" unique_id=1713449004 node_paths=PackedStringArray("animated_sprite", "health_component", "hurtbox", "knockback_component", "attack_hitbox", "jump_sound", "attack_sound", "hurt_sound")]
+[node name="Player" type="CharacterBody2D" unique_id=1713449004 node_paths=PackedStringArray("animated_sprite", "health_component", "hurtbox", "knockback_component", "attack_hitbox", "audio_listener", "jump_sound", "attack_sound", "hurt_sound")]
 collision_layer = 2
 script = ExtResource("1_qlg0r")
 animated_sprite = NodePath("AnimatedSprite")
@@ -254,6 +254,7 @@ health_component = NodePath("HealthComponent")
 hurtbox = NodePath("Hurtbox")
 knockback_component = NodePath("KnockbackComponent")
 attack_hitbox = NodePath("AttackHitbox")
+audio_listener = NodePath("AudioListener2D")
 jump_sound = NodePath("Sounds/JumpSound")
 attack_sound = NodePath("Sounds/AttackSound")
 hurt_sound = NodePath("Sounds/HurtSound")
@@ -305,7 +306,6 @@ body = NodePath("..")
 hurtbox = NodePath("../Hurtbox")
 
 [node name="AudioListener2D" type="AudioListener2D" parent="."]
-current = true
 
 [node name="Sounds" type="Node2D" parent="."]
 
