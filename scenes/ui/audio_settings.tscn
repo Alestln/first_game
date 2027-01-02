@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://daaudsetscn01"]
+
+[ext_resource type="Script" uid="uid://daaudioset001" path="res://scripts/ui/audio_settings.gd" id="1_audio_settings"]
+[ext_resource type="PackedScene" uid="uid://davolsldscn01" path="res://scenes/ui/volume_slider.tscn" id="2_vol_slider"]
+[ext_resource type="AudioStream" uid="uid://dasfxcoin0001" path="res://assets/audio/sfx/coin_pickup.wav" id="3_sfx_preview"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.11, 0.13, 0.18, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.42, 0.58, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_header"]
+font_size = 14
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="AudioSettings" type="Control" node_paths=PackedStringArray("close_button")]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_audio_settings")
+close_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/CloseButton")
+
+[node name="DimBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "Настройки звука"
+label_settings = SubResource("LabelSettings_header")
+horizontal_alignment = 1
+
+[node name="MasterVolume" parent="CenterContainer/PanelContainer/VBoxContainer" instance=ExtResource("2_vol_slider")]
+layout_mode = 2
+bus_name = "Master"
+title_text = "Общая (Master)"
+
+[node name="MusicVolume" parent="CenterContainer/PanelContainer/VBoxContainer" instance=ExtResource("2_vol_slider")]
+layout_mode = 2
+bus_name = "Music"
+title_text = "Музыка (Music)"
+
+[node name="SfxVolume" parent="CenterContainer/PanelContainer/VBoxContainer" instance=ExtResource("2_vol_slider")]
+layout_mode = 2
+bus_name = "SFX"
+title_text = "Эффекты (SFX)"
+preview_stream = ExtResource("3_sfx_preview")
+
+[node name="CloseButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Продолжить [Esc]"

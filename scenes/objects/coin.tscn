@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cgc4dgal3yo8f" path="res://scripts/objects/coin.gd" id="1_11l1o"]
 [ext_resource type="Texture2D" uid="uid://bqo1fi4r7v3l2" path="res://assets/animations/coin/gold_collect.png" id="1_i64fm"]
 [ext_resource type="Texture2D" uid="uid://dqgltcng6sefe" path="res://assets/animations/coin/gold_spin.png" id="2_11l1o"]
+[ext_resource type="AudioStream" uid="uid://dasfxcoin0001" path="res://assets/audio/sfx/coin_pickup.wav" id="3_coin_sfx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d14el"]
 atlas = ExtResource("1_i64fm")
@@ -111,12 +112,13 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_0lyci"]
 radius = 6.0
 
-[node name="Coin" type="Area2D" unique_id=2055659746 node_paths=PackedStringArray("animated_sprite", "collision_shape")]
+[node name="Coin" type="Area2D" unique_id=2055659746 node_paths=PackedStringArray("animated_sprite", "collision_shape", "pickup_sound")]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_11l1o")
 animated_sprite = NodePath("AnimatedSprite")
 collision_shape = NodePath("CollisionShape")
+pickup_sound = NodePath("PickupSound")
 
 [node name="AnimatedSprite" type="AnimatedSprite2D" parent="." unique_id=429673787]
 sprite_frames = SubResource("SpriteFrames_wwt87")
@@ -127,5 +129,10 @@ frame_progress = 1.0
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=143515044]
 shape = SubResource("CircleShape2D_0lyci")
+
+[node name="PickupSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_coin_sfx")
+max_distance = 500.0
+bus = &"SFX"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

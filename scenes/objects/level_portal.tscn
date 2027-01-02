@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dalvlportl001" path="res://scripts/objects/level_portal.gd" id="1_portal_script"]
 [ext_resource type="Texture2D" uid="uid://daportal00001" path="res://assets/animations/portal/portal.png" id="2_portal_tex"]
+[ext_resource type="AudioStream" uid="uid://dasfxprthum01" path="res://assets/audio/sfx/portal_hum.wav" id="3_portal_hum"]
+[ext_resource type="AudioStream" uid="uid://dasfxprtent01" path="res://assets/audio/sfx/portal_enter.wav" id="4_portal_enter"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p0"]
 atlas = ExtResource("2_portal_tex")
@@ -51,6 +53,7 @@ outline_color = Color(0, 0, 0, 1)
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_portal_script")
+enter_sound = ExtResource("4_portal_enter")
 animated_sprite = NodePath("AnimatedSprite")
 hint_label = NodePath("HintLabel")
 
@@ -71,3 +74,10 @@ offset_bottom = -16.0
 text = "Монет: 0/5"
 label_settings = SubResource("LabelSettings_hint")
 horizontal_alignment = 1
+
+[node name="HumSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_portal_hum")
+autoplay = true
+max_distance = 360.0
+attenuation = 1.5
+bus = &"SFX"

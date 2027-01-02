@@ -4,6 +4,7 @@ extends Area2D
 @export var score_value: int = 10
 @export var animated_sprite: AnimatedSprite2D
 @export var collision_shape: CollisionShape2D
+@export var pickup_sound: AudioStreamPlayer2D
 
 var is_collected: bool = false
 
@@ -19,6 +20,13 @@ func collect() -> void:
 	if score_value > 0:
 		GameManager.player_data.add_score(score_value)
 	
+	if pickup_sound != null:
+		pickup_sound.play()
+	
 	animated_sprite.play("collect")
 	await animated_sprite.animation_finished
+	animated_sprite.visible = false
+	
+	if pickup_sound != null and pickup_sound.playing:
+		await pickup_sound.finished
 	queue_free()

@@ -20,6 +20,10 @@ static var instance: Player
 @export var hurtbox: Hurtbox
 @export var knockback_component: KnockbackComponent
 @export var attack_hitbox: Hitbox
+@export var audio_listener: AudioListener2D
+@export var jump_sound: AudioStreamPlayer2D
+@export var attack_sound: AudioStreamPlayer2D
+@export var hurt_sound: AudioStreamPlayer2D
 
 enum State {
 	IDLE,
@@ -53,6 +57,9 @@ func _ready() -> void:
 	assert(health_component != null, "%s: 'health_component' обязателен для работы!" % name)
 	assert(hurtbox != null, "%s: 'hurtbox' обязателен для работы!" % name)
 	assert(attack_hitbox != null, "%s: 'attack_hitbox' обязателен для работы!" % name)
+	
+	if audio_listener != null:
+		audio_listener.make_current()
 	
 	var saved_health: int = GameManager.player_data.sync_health(health_component.max_health)
 	health_component.set_health(saved_health)
@@ -92,6 +99,8 @@ func apply_gravity(delta: float) -> void:
 func handle_jump() -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
+		if jump_sound != null:
+			jump_sound.play()
 
 func handle_movement(direction: float, delta: float) -> void:
 	if is_hurt():
@@ -129,6 +138,8 @@ func start_attack() -> void:
 	_attack_timer = attack_duration
 	_attack_cooldown_timer = attack_cooldown
 	attack_hitbox.set_active(true)
+	if attack_sound != null:
+		attack_sound.play()
 
 func stop_attack() -> void:
 	_attack_timer = 0.0
@@ -197,6 +208,8 @@ func _on_score_changed(total_score: int) -> void:
 
 func _on_hurtbox_hit_received(_knockback: Vector2) -> void:
 	stop_attack()
+	if hurt_sound != null:
+		hurt_sound.play()
 	play_hit_flash()
 
 func play_hit_flash() -> void:

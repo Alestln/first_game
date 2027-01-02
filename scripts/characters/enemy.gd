@@ -26,6 +26,9 @@ const RIGHT_DIRECTION: float = 1.0
 @export var attack_hitbox: Hitbox
 @export var knockback_component: KnockbackComponent
 @export var health_bar: Control
+@export var attack_sound: AudioStreamPlayer2D
+@export var hurt_sound: AudioStreamPlayer2D
+@export var death_sound: AudioStreamPlayer2D
 
 enum State {
 	IDLE,
@@ -200,6 +203,8 @@ func start_attack() -> void:
 func perform_strike() -> void:
 	_attack_timer = attack_duration
 	attack_hitbox.set_active(true)
+	if attack_sound != null:
+		attack_sound.play()
 
 func finish_strike() -> void:
 	_attack_timer = 0.0
@@ -255,6 +260,9 @@ func _on_hurtbox_hit_received(knockback: Vector2) -> void:
 	if _is_dead:
 		return
 	
+	if hurt_sound != null:
+		hurt_sound.play()
+	
 	if knockback.x > 0.0:
 		set_facing_direction(LEFT_DIRECTION)
 	elif knockback.x < 0.0:
@@ -270,6 +278,13 @@ func _on_died() -> void:
 	if score_reward > 0:
 		GameManager.player_data.add_score(score_reward)
 	
+	if death_sound != null:
+		death_sound.play()
+	
 	animated_sprite.play("death")
 	await animated_sprite.animation_finished
+	animated_sprite.visible = false
+	
+	if death_sound != null and death_sound.playing:
+		await death_sound.finished
 	queue_free()
