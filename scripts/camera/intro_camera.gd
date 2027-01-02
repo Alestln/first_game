@@ -24,8 +24,12 @@ func play_intro() -> void:
 	fly_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	fly_tween.tween_property(path_follow, "progress_ratio", 1.0, fly_time)
 	await fly_tween.finished
+	if not is_inside_tree() or Player.instance == null:
+		return
 	
 	GameCamera.unlock_node(3.0)
 	await get_tree().create_timer(return_time).timeout
+	if not is_inside_tree() or Player.instance == null:
+		return
 	
 	Player.set_movement_enabled(true)

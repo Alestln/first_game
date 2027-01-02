@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://dapausemnuscn"]
+
+[ext_resource type="Script" uid="uid://dapausemnuscr" path="res://scripts/ui/pause_menu.gd" id="1_pause_menu"]
+[ext_resource type="PackedScene" uid="uid://daaudsetscn01" path="res://scenes/ui/audio_settings.tscn" id="2_audio_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause"]
+bg_color = Color(0.11, 0.13, 0.18, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.48, 0.68, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_pause_title"]
+font_size = 16
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[node name="PauseMenu" type="Control" node_paths=PackedStringArray("resume_button", "restart_button", "audio_button", "main_menu_button", "pause_card", "audio_settings")]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause_menu")
+resume_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/ResumeButton")
+restart_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/RestartButton")
+audio_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/AudioButton")
+main_menu_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/MainMenuButton")
+pause_card = NodePath("CenterContainer")
+audio_settings = NodePath("AudioSettings")
+
+[node name="DimBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "ПАУЗА"
+label_settings = SubResource("LabelSettings_pause_title")
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 26)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Продолжить [Esc]"
+
+[node name="RestartButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 26)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Начать уровень заново"
+
+[node name="AudioButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 26)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "Настройки звука"
+
+[node name="MainMenuButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 26)
+layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "В главное меню"
+
+[node name="AudioSettings" parent="." instance=ExtResource("2_audio_settings")]
+layout_mode = 1

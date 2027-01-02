@@ -229,4 +229,4 @@ func play_hit_flash() -> void:
 	_hit_tween.tween_property(animated_sprite, "modulate:a", FULL_ALPHA, half_step)
 
 func _on_died() -> void:
-	GameManager.restart_after_death()
+	GameManager.trigger_game_over()

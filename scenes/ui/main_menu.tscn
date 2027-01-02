@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://damainmenuscn"]
+
+[ext_resource type="Script" uid="uid://damainmenuscr" path="res://scripts/ui/main_menu.gd" id="1_main_menu"]
+[ext_resource type="Texture2D" uid="uid://w2fooh74bp7k" path="res://assets/backgrounds/parallax_backgrounds/mountains/sky.png" id="2_sky"]
+[ext_resource type="Texture2D" uid="uid://dac0nt88ueew6" path="res://assets/backgrounds/parallax_backgrounds/mountains/clouds.png" id="3_clouds"]
+[ext_resource type="Texture2D" uid="uid://dhuuchwv2lxwv" path="res://assets/backgrounds/parallax_backgrounds/mountains/mountains_far.png" id="4_mfar"]
+[ext_resource type="Texture2D" uid="uid://gecifhq7eu5f" path="res://assets/backgrounds/parallax_backgrounds/mountains/mountains_near.png" id="5_mnear"]
+[ext_resource type="PackedScene" uid="uid://daaudsetscn01" path="res://scenes/ui/audio_settings.tscn" id="6_audio_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_main_card"]
+bg_color = Color(0.11, 0.13, 0.18, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.38, 0.48, 0.68, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 22.0
+content_margin_top = 18.0
+content_margin_right = 22.0
+content_margin_bottom = 18.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 22
+font_color = Color(1, 0.92, 0.55, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(2, 2)
+
+[sub_resource type="LabelSettings" id="LabelSettings_subtitle"]
+font_size = 11
+font_color = Color(0.82, 0.88, 0.96, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("play_button", "audio_button", "quit_button", "menu_card", "audio_settings")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main_menu")
+play_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/PlayButton")
+audio_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/AudioButton")
+quit_button = NodePath("CenterContainer/PanelContainer/VBoxContainer/QuitButton")
+menu_card = NodePath("CenterContainer")
+audio_settings = NodePath("AudioSettings")
+
+[node name="Sky" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_sky")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Clouds" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_clouds")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MountainsFar" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_mfar")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MountainsNear" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_mnear")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ShadeOverlay" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.07, 0.12, 0.3)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_main_card")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "ПУТЬ ГЕРОЯ"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer"]
+layout_mode = 2
+text = "Приключенческий 2D-платформер"
+label_settings = SubResource("LabelSettings_subtitle")
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(190, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+text = "Играть"
+
+[node name="AudioButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(190, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+text = "Настройки звука"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(190, 28)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
+text = "Выйти из игры"
+
+[node name="AudioSettings" parent="." instance=ExtResource("6_audio_settings")]
+layout_mode = 1
